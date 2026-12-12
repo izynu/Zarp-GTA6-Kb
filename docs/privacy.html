@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy, Zarp GTA6 Keybinds</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How Zarp GTA6 Keybinds handles your data. The editor runs in your browser and stores bindings on your own device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#080809;--fg:#f2f0ed;--fg-2:#b5b0aa;--fg-3:#837d76;
+  --rosegold:#c9a27a;--line:rgba(255,255,255,.09);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Space Grotesk","Inter",-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:15.5px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:740px;margin:0 auto;padding-block:56px 84px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#e8e2da,var(--rosegold));display:grid;place-items:center;color:#141210;font-family:var(--display);font-weight:700;font-size:19px;flex:none}
+.brand{font-family:var(--display);font-weight:600;font-size:17px}
+.brand span{color:var(--fg-3);font-weight:500}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-size:13.5px}
+.top nav a{color:var(--fg-2);text-decoration:none;padding:6px 10px;border-radius:6px}
+.top nav a:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+h1{font-family:var(--display);font-size:clamp(28px,4.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+.updated{font-family:var(--mono);font-size:12px;color:var(--fg-3);letter-spacing:.04em;margin:0 0 28px}
+h2{font-family:var(--display);font-size:19px;letter-spacing:-.01em;margin:34px 0 8px;font-weight:600}
+p,li{color:var(--fg-2)}
+p{margin:0 0 13px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0}
+a{color:var(--rosegold);text-decoration:none;border-bottom:1px solid rgba(201,162,122,.35)}
+a:hover{border-color:var(--rosegold)}
+strong{color:var(--fg);font-weight:600}
+.note{border-left:2px solid var(--rosegold);padding:2px 0 2px 14px;margin:18px 0;color:var(--fg-2)}
+code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;color:var(--fg)}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--fg-3)}
+footer a{color:var(--fg-2);border-bottom:none}
+footer a:hover{color:var(--rosegold)}
+footer .legal{display:flex;gap:16px;flex-wrap:wrap;width:100%}
+@media (max-width:600px){ .top nav{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Z</div>
+    <div class="brand">Zarp <span>GTA6 Keybinds</span></div>
+    <nav aria-label="Pages">
+      <a href="./">Editor</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 12 December 2026</p>
+
+  <p>Zarp GTA6 Keybinds is a page that runs entirely in your browser. It has no accounts and no server of its own. This policy covers what the page does with your data.</p>
+
+  <div class="note">
+    Your bindings never leave your device. The editor stores them in your browser's local storage, and the <code>bindings.ini</code> file is generated in the page and saved only when you ask for it.
+  </div>
+
+  <h2>What the page stores</h2>
+  <p>The editor keeps one entry in your browser's <code>localStorage</code>, under the name <code>zarp-kb-v1</code>. It holds the keys you assigned and the few settings in the panel. It stays on your device, in this browser, for this site. Clearing your browser data removes it.</p>
+  <p>If local storage is blocked, which happens in a private window or when site data is disabled, the editor still works for the current visit and simply does not remember your changes afterwards.</p>
+
+  <h2>What the page sends</h2>
+  <p>Nothing about you is sent to us, because there is no server of ours to send it to. The page has no analytics, no advertising, no tracking pixels and no cookies.</p>
+  <p>Two kinds of request are made to other hosts when the page loads:</p>
+  <ul>
+    <li><strong>Google Fonts</strong> serves the three typefaces. Your browser requests them from Google's servers, which see your IP address, as any font request does. If you would rather avoid this, the page still reads correctly with the system fonts it falls back to.</li>
+    <li><strong>GitHub Pages</strong> hosts the site and, like any web host, may keep standard server logs. That logging is covered by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a> and we do not see it.</li>
+  </ul>
+
+  <h2>The file you download</h2>
+  <p>The editor builds <code>bindings.ini</code> in your browser and hands it to you as a download. It contains only key names and a few numeric settings. It contains no personal data, and it is written by your browser, not uploaded anywhere.</p>
+
+  <h2>Children</h2>
+  <p>The page is a tool for editing game controls. It is not directed at children and collects no personal data from anyone.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date at the top of this page changes with it.</p>
+
+  <h2>Contact</h2>
+  <p>Questions can go to the maintainers through the repository's issue tracker at <a href="https://github.com/izynu/Zarp-GTA6-KB/issues" rel="noopener">github.com/izynu/Zarp-GTA6-KB</a>.</p>
+
+  <footer>
+    <div>Part of the Zarp GTA6 project by Zynu and Shraddha.</div>
+    <div class="legal">
+      <a href="./">Editor</a>
+      <a href="terms.html">Terms and conditions</a>
+      <a href="https://github.com/izynu/Zarp-GTA6-KB">Source</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

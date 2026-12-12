@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zarp GTA6 Keybinds</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Edit the mouse and keyboard bindings for Zarp GTA6 in the GTA V style. Add or remove keys per action and export a bindings.ini the engine reads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* ============================================================================
+   Zarp GTA6 Keybinds. Black surface, chrome text, rose gold for the active
+   key. No gradients on accent surfaces, no pill shapes, no motion beyond a
+   short state change.
+   ========================================================================== */
+:root{
+  --bg:#080809;
+  --panel:#0e0e10;
+  --panel-2:#121214;
+  --fg:#f2f0ed;
+  --fg-2:#b5b0aa;
+  --fg-3:#837d76;
+  --chrome:#d6d9de;
+  --rosegold:#c9a27a;
+  --gold:#d4af5f;
+  --litered:#e4604f;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.14);
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Space Grotesk","Inter",-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--sans);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 72px}
+
+/* header */
+header.top{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--line);
+}
+.mark{
+  width:34px;height:34px;border-radius:8px;flex:none;
+  background:linear-gradient(135deg,#e8e2da,var(--rosegold));
+  color:#141210;display:grid;place-items:center;
+  font-family:var(--display);font-weight:700;font-size:19px;
+}
+.brand{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand span{color:var(--fg-3);font-weight:500}
+header.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-size:13.5px}
+header.top nav a{color:var(--fg-2);text-decoration:none;padding:6px 10px;border-radius:6px}
+header.top nav a:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+header.top nav a:focus-visible{outline:2px solid var(--rosegold);outline-offset:2px}
+
+h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px}
+.lede{margin:0 0 22px;color:var(--fg-2);max-width:66ch}
+
+/* toolbar */
+.toolbar{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:18px;
+}
+.toolbar .grow{flex:1 1 auto;min-width:0}
+.btn{
+  font:inherit;font-size:13.5px;font-weight:600;
+  padding:9px 14px;border-radius:8px;cursor:pointer;
+  background:rgba(255,255,255,.05);color:var(--fg);border:1px solid var(--line-2);
+  transition:background .15s,border-color .15s;
+}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.btn:focus-visible{outline:2px solid var(--rosegold);outline-offset:2px}
+.btn.primary{background:linear-gradient(135deg,#e8e2da,var(--rosegold));color:#141210;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.04)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--fg-2)}
+.btn.quiet:hover{background:rgba(255,255,255,.06);color:var(--fg)}
+select,input[type="number"]{
+  font:inherit;font-size:13.5px;color:var(--fg);background:var(--panel-2);
+  border:1px solid var(--line-2);border-radius:8px;padding:9px 12px;cursor:pointer;
+  width:100%;
+}
+select:focus-visible,input[type="number"]:focus-visible{outline:2px solid var(--rosegold);outline-offset:2px}
+input[type="number"]{font-family:var(--mono);cursor:text}
+
+/* sections */
+.section{margin:26px 0 0}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.section-head h2{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.02em;margin:0;text-transform:uppercase;color:var(--fg)}
+.section-head .note{font-size:12.5px;color:var(--fg-3)}
+
+.rows{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.row{
+  display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,1.6fr) auto;
+  gap:14px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);
+}
+.row:first-child{border-top:none}
+.row:hover{background:rgba(255,255,255,.022)}
+.row.active{background:rgba(201,162,122,.07)}
+.action{min-width:0}
+.action .name{font-weight:500;font-size:14px;display:flex;align-items:center;gap:7px}
+.action .name .out{
+  font-family:var(--mono);font-size:10.5px;color:var(--fg-3);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;letter-spacing:.02em;
+}
+.action .use{font-size:12.5px;color:var(--fg-3);margin-top:2px}
+.action .use b{color:var(--fg-2);font-weight:500}
+
+.keys{display:flex;flex-wrap:wrap;gap:6px;min-height:32px;align-items:center}
+.key{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:12.5px;font-weight:500;
+  background:var(--panel-2);border:1px solid var(--line-2);border-radius:6px;
+  padding:4px 4px 4px 9px;color:var(--fg);
+}
+.key button{
+  all:unset;cursor:pointer;width:18px;height:18px;display:grid;place-items:center;
+  border-radius:4px;color:var(--fg-3);font-size:12px;line-height:1;
+}
+.key button:hover{background:var(--litered);color:#fff}
+.key button:focus-visible{outline:2px solid var(--rosegold);outline-offset:1px}
+.key.unbound{font-family:var(--sans);font-size:12px;color:var(--fg-3);border-style:dashed;padding:4px 10px}
+.key.listen{font-family:var(--sans);font-size:12px;color:#141210;background:var(--rosegold);border-color:transparent;padding:4px 11px}
+.add{
+  all:unset;cursor:pointer;font-family:var(--sans);font-size:12.5px;font-weight:600;
+  color:var(--fg-2);border:1px dashed var(--line-2);border-radius:6px;padding:4px 10px;
+}
+.add:hover{color:var(--fg);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
+.add:focus-visible{outline:2px solid var(--rosegold);outline-offset:2px}
+
+.row-actions{display:flex;gap:6px}
+
+/* options block */
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.opt{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}
+.opt label{display:block;font-size:12.5px;color:var(--fg-3);margin-bottom:6px;letter-spacing:.01em}
+.opt .hint{font-size:12px;color:var(--fg-3);margin-top:6px}
+
+/* output */
+.output{margin-top:26px}
+.output-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.output-head h2{font-family:var(--display);font-size:15px;text-transform:uppercase;letter-spacing:.02em;margin:0}
+textarea{
+  width:100%;min-height:220px;resize:vertical;
+  font-family:var(--mono);font-size:12.5px;line-height:1.7;
+  background:#050506;color:#cfd6df;
+  border:1px solid var(--line);border-radius:10px;padding:14px;
+}
+textarea:focus-visible{outline:2px solid var(--rosegold);outline-offset:1px}
+
+/* warnings */
+.warn{
+  margin-top:12px;border:1px solid rgba(228,96,79,.35);background:rgba(228,96,79,.08);
+  border-radius:10px;padding:11px 14px;font-size:13px;color:#f0c9c4;
+}
+.warn strong{color:#fff;font-weight:600}
+.warn ul{margin:6px 0 0;padding-left:18px}
+.warn li{margin:2px 0}
+
+.note-box{
+  margin-top:14px;border-left:2px solid var(--rosegold);padding:2px 0 2px 14px;
+  font-size:13px;color:var(--fg-2);
+}
+.note-box code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;color:var(--fg)}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  background:#17171a;border:1px solid var(--line-2);border-radius:8px;
+  padding:9px 16px;font-size:13px;color:var(--fg);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+  z-index:40;max-width:calc(100vw - 32px);
+}
+.toast.show{opacity:1}
+
+footer{
+  margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--fg-3);
+}
+footer a{color:var(--fg-2);text-decoration:none}
+footer a:hover{color:var(--rosegold)}
+footer .legal{display:flex;gap:16px;flex-wrap:wrap;width:100%}
+
+@media (max-width:720px){
+  .row{grid-template-columns:1fr;gap:8px;padding:12px}
+  .row-actions{justify-self:start}
+  header.top nav{display:none}
+  .wrap{padding-block:20px 60px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark">Z</div>
+    <div class="brand">Zarp <span>GTA6 Keybinds</span></div>
+    <nav aria-label="Pages">
+      <a href="https://izynu.github.io/Zarp-GTA6/">Main site</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <h1>Mouse and keyboard, in the GTA V style</h1>
+  <p class="lede">
+    Zarp GTA6 drives the game as an Xbox pad, and maps keys onto that pad. Edit the mapping here,
+    add or remove keys per action, then export <code>bindings.ini</code> and drop it into the
+    engine's <code>bin</code> folder. Keys you change in the game itself, through F10 and Keybinds,
+    are written to the same file.
+  </p>
+
+  <div class="toolbar">
+    <select id="preset" aria-label="Preset">
+      <option value="gta5">GTA V default</option>
+      <option value="custom">Custom</option>
+    </select>
+    <span class="grow"></span>
+    <button class="btn quiet" id="reset" type="button">Reset to default</button>
+    <button class="btn" id="import" type="button">Import</button>
+    <button class="btn primary" id="copy" type="button">Copy bindings.ini</button>
+    <button class="btn" id="download" type="button">Download</button>
+  </div>
+
+  <div id="conflicts" aria-live="polite"></div>
+
+  <div id="editor"></div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Settings</h2>
+      <span class="note">Read from the same file</span>
+    </div>
+    <div class="options">
+      <div class="opt">
+        <label for="sprintMode">Sprint mode</label>
+        <select id="sprintMode">
+          <option value="tap">tap (GTA V: tap A while running)</option>
+          <option value="holda">hold the key</option>
+          <option value="hold">hold the stick</option>
+          <option value="click">click the stick</option>
+        </select>
+        <div class="hint">Applies to the Sprint key. Tap matches GTA V.</div>
+      </div>
+      <div class="opt">
+        <label for="sensitivity">Mouse sensitivity</label>
+        <input id="sensitivity" type="number" min="0.001" max="2" step="0.005" inputmode="decimal" value="0.045">
+        <div class="hint">The engine's own scale, 0.045 by default. Higher turns faster.</div>
+      </div>
+      <div class="opt">
+        <label for="nativeAim">Aim on foot</label>
+        <select id="nativeAim">
+          <option value="1">right stick and mouse (default)</option>
+          <option value="0">right stick only</option>
+        </select>
+        <div class="hint">Set to 0 if the mouse fights the stick.</div>
+      </div>
+      <div class="opt">
+        <label for="invertY">Invert vertical aim</label>
+        <select id="invertY">
+          <option value="0">off</option>
+          <option value="1">on</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="menuMouse">Mouse in menus</label>
+        <select id="menuMouse">
+          <option value="0">off, use Enter and Backspace</option>
+          <option value="1">on, a click presses A</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="output">
+    <div class="output-head">
+      <h2>bindings.ini</h2>
+      <span class="note" style="font-size:12.5px;color:var(--fg-3)">Saved to <span style="font-family:var(--mono)">bin\bindings.ini</span></span>
+    </div>
+    <label for="out" class="visually-hidden" style="position:absolute;left:-9999px">Generated bindings.ini</label>
+    <textarea id="out" spellcheck="false" readonly></textarea>
+    <div class="note-box">
+      The engine reads this file when <code>keyboard = on</code> in <code>options.ini</code>.
+      A line with a mistake is skipped and the rest still work, so nothing here can stop the game from starting.
+    </div>
+  </div>
+
+  <footer>
+    <div>Zarp GTA6 Keybinds, part of the Zarp GTA6 project by Zynu and Shraddha.</div>
+    <div class="legal">
+      <a href="https://github.com/izynu/Zarp-GTA6-KB">Source</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms and conditions</a>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // The outputs the engine understands, in the order the shipped file lists them.
+  // foot/car describe what the output does, taken from KEYBOARD.txt.
+  var SECTIONS = [
+    { title:"Movement", note:"On foot and in a car", actions:[
+      { out:"MoveUp",    name:"Move forward",  foot:"Walk forward",        car:"Accelerate",        keys:["W"] },
+      { out:"MoveLeft",  name:"Move left",     foot:"Strafe or walk left", car:"Steer left",        keys:["A"] },
+      { out:"MoveDown",  name:"Move back",     foot:"Walk back",           car:"Brake, reverse",    keys:["S"] },
+      { out:"MoveRight", name:"Move right",    foot:"Strafe or walk right",car:"Steer right",       keys:["D"] },
+      { out:"Sprint",    name:"Sprint",        foot:"Run while moving",    car:"",                  keys:["Shift"] }
+    ]},
+    { title:"Aim and fire", note:"On foot", actions:[
+      { out:"RT", name:"Fire",          foot:"Shoot, attack, melee swing", car:"Throttle", keys:["Mouse1"] },
+      { out:"LT", name:"Aim",           foot:"Aim or lock on",            car:"",         keys:["Mouse2"] },
+      { out:"B",  name:"Reload",        foot:"Reload, melee",             car:"",         keys:["R"] },
+      { out:"X",  name:"Jump",          foot:"Jump, climb",               car:"",         keys:["Space"] },
+      { out:"RS", name:"Look behind",   foot:"Look behind",               car:"Look behind", keys:["Mouse3"] }
+    ]},
+    { title:"On foot", note:"", actions:[
+      { out:"LS", name:"Crouch",  foot:"Crouch, stealth, horn in a car", car:"Horn", keys:["Ctrl"] },
+      { out:"RB", name:"Cover",   foot:"Take cover",                    car:"Handbrake", keys:["Q"] },
+      { out:"LB", name:"Weapon wheel", foot:"Weapon wheel",             car:"", keys:["Tab"] },
+      { out:"A",  name:"Confirm", foot:"Confirm, push, interact",       car:"", keys:["Enter"] },
+      { out:"Y",  name:"Enter vehicle", foot:"Enter or exit vehicle",   car:"Exit vehicle", keys:["F"] },
+      { out:"View", name:"Camera view", foot:"Change camera",           car:"Change camera", keys:["V"] }
+    ]},
+    { title:"Directional pad", note:"Weapons, radio, phone", actions:[
+      { out:"DpadLeft",  name:"Previous", foot:"Previous weapon", car:"Radio station", keys:["Left"] },
+      { out:"DpadRight", name:"Next",     foot:"Next weapon",     car:"Radio station", keys:["Right"] },
+      { out:"DpadUp",    name:"Radio",    foot:"",                car:"Radio",         keys:["Up"] },
+      { out:"DpadDown",  name:"Phone",    foot:"Phone",           car:"",              keys:["Down"] }
+    ]},
+    { title:"System", note:"Always active", actions:[
+      { out:"Menu", name:"Pause", foot:"Pause and menu", car:"Pause and menu", keys:["Esc"] }
+    ]},
+    { title:"Minigames", note:"Right stick on keys", actions:[
+      { out:"LookUp",    name:"Right stick up",    foot:"Look up",    car:"", keys:["I"] },
+      { out:"LookDown",  name:"Right stick down",  foot:"Look down",  car:"", keys:["K"] },
+      { out:"LookLeft",  name:"Right stick left",  foot:"Look left",  car:"", keys:["J"] },
+      { out:"LookRight", name:"Right stick right", foot:"Look right", car:"", keys:["L"] }
+    ]}
+  ];
+
+  var SETTINGS_DEFAULT = { SprintMode:"tap", Sensitivity:"0.045", NativeAim:"1", InvertY:"0", MenuMouse:"0" };
+  var STORE_KEY = "zarp-kb-v1";
+
+  // Browser key names to the engine's accepted names.
+  var KEY_ALIASES = {
+    "Escape":"Esc", "Esc":"Esc",
+    "ArrowLeft":"Left", "ArrowRight":"Right", "ArrowUp":"Up", "ArrowDown":"Down",
+    "Control":"Ctrl", "ControlLeft":"Ctrl", "ControlRight":"Ctrl",
+    "ShiftLeft":"Shift", "ShiftRight":"Shift",
+    "AltLeft":"Alt", "AltRight":"Alt",
+    " ":"Space", "Spacebar":"Space",
+    "Backspace":"Backspace", "Tab":"Tab", "Enter":"Enter",
+    "Delete":"Delete", "Insert":"Insert", "Home":"Home", "End":"End",
+    "PageUp":"PageUp", "PageDown":"PageDown"
+  };
+
+  var state = { actions:{}, settings:Object.assign({}, SETTINGS_DEFAULT), listening:null };
+
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+  function defaultActions(){
+    var a = {};
+    SECTIONS.forEach(function(s){ s.actions.forEach(function(x){ a[x.out] = x.keys.slice(); }); });
+    return a;
+  }
+
+  function normalise(raw){
+    if (!raw) return null;
+    var s = String(raw).trim();
+    if (!s) return "";
+    if (/^mouse[1-5]$/i.test(s)) return "Mouse" + s.slice(5);
+    if (/^wheel(up|down)$/i.test(s)) return "Wheel" + s.slice(5).replace(/^./, function(c){ return c.toUpperCase(); });
+    if (/^0x[0-9a-f]+$/i.test(s)) return s.toUpperCase();
+    if (KEY_ALIASES[s]) return KEY_ALIASES[s];
+    if (s.length === 1) return s.toUpperCase();
+    var cap = s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+    if (KEY_ALIASES[cap]) return KEY_ALIASES[cap];
+    return cap;
+  }
+
+  // A key event to an engine key name, or null when the key cannot be represented.
+  function fromEvent(e){
+    if (e.type === "mousedown"){
+      var map = { 0:"Mouse1", 1:"Mouse3", 2:"Mouse2", 3:"Mouse4", 4:"Mouse5" };
+      return map[e.button] || null;
+    }
+    var k = e.key;
+    if (k === undefined) return null;
+    if (k === "Shift" || k === "Control" || k === "Alt" || k === "Meta") return null; // modifier alone: wait for the real key
+    var n = normalise(k);
+    if (/^(Meta|Fn)/i.test(n)) return null;
+    return n || null;
+  }
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.actions){
+        var defs = defaultActions();
+        Object.keys(defs).forEach(function(k){
+          if (Array.isArray(d.actions[k])) defs[k] = d.actions[k].map(normalise).filter(Boolean);
+        });
+        state.actions = defs;
+      }
+      if (d && d.settings){
+        Object.keys(SETTINGS_DEFAULT).forEach(function(k){
+          if (d.settings[k] !== undefined) state.settings[k] = String(d.settings[k]);
+        });
+      }
+    } catch (err) { /* storage blocked: run with defaults */ }
+  }
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    catch (err) { /* private mode or full quota: the tool still works for this visit */ }
+  }
+
+  // ---------------- rendering ----------------
+
+  var editor = document.getElementById("editor");
+
+  function render(){
+    editor.textContent = "";
+    SECTIONS.forEach(function(section){
+      var sec = document.createElement("div");
+      sec.className = "section";
+
+      var head = document.createElement("div");
+      head.className = "section-head";
+      var h2 = document.createElement("h2");
+      h2.textContent = section.title;
+      head.appendChild(h2);
+      if (section.note){
+        var note = document.createElement("span");
+        note.className = "note";
+        note.textContent = section.note;
+        head.appendChild(note);
+      }
+      sec.appendChild(head);
+
+      var rows = document.createElement("div");
+      rows.className = "rows";
+
+      section.actions.forEach(function(action){
+        rows.appendChild(renderRow(action));
+      });
+
+      sec.appendChild(rows);
+      editor.appendChild(sec);
+    });
+    renderOutput();
+    renderConflicts();
+    syncControls();
+  }
+
+  function renderRow(action){
+    var row = document.createElement("div");
+    row.className = "row";
+    row.dataset.out = action.out;
+    if (state.listening === action.out) row.classList.add("active");
+
+    var act = document.createElement("div");
+    act.className = "action";
+    var name = document.createElement("div");
+    name.className = "name";
+    name.appendChild(document.createTextNode(action.name));
+    var out = document.createElement("span");
+    out.className = "out";
+    out.textContent = action.out;
+    out.title = "The pad output this maps to";
+    name.appendChild(out);
+    act.appendChild(name);
+
+    var uses = [];
+    if (action.foot) uses.push("<b>On foot</b> " + escapeHtml(action.foot));
+    if (action.car) uses.push("<b>Car</b> " + escapeHtml(action.car));
+    if (uses.length){
+      var use = document.createElement("div");
+      use.className = "use";
+      use.innerHTML = uses.join(" · ");
+      act.appendChild(use);
+    }
+    row.appendChild(act);
+
+    var keys = document.createElement("div");
+    keys.className = "keys";
+    var list = state.actions[action.out] || [];
+
+    if (state.listening === action.out){
+      var listen = document.createElement("span");
+      listen.className = "key listen";
+      listen.textContent = "Press a key or mouse button, Esc to cancel";
+      keys.appendChild(listen);
+    } else if (list.length === 0){
+      var un = document.createElement("span");
+      un.className = "key unbound";
+      un.textContent = "Not bound";
+      keys.appendChild(un);
+    } else {
+      list.forEach(function(key, i){
+        var chip = document.createElement("span");
+        chip.className = "key";
+        chip.appendChild(document.createTextNode(key));
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.textContent = "x";
+        rm.setAttribute("aria-label", "Remove " + key + " from " + action.name);
+        rm.addEventListener("click", function(){ removeKey(action.out, i); });
+        chip.appendChild(rm);
+        keys.appendChild(chip);
+      });
+    }
+
+    var add = document.createElement("button");
+    add.type = "button";
+    add.className = "add";
+    add.textContent = "+ Add key";
+    add.setAttribute("aria-label", "Add a key to " + action.name);
+    add.addEventListener("click", function(){ startListening(action.out); });
+    keys.appendChild(add);
+    row.appendChild(keys);
+
+    var actions = document.createElement("div");
+    actions.className = "row-actions";
+    var clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "btn quiet";
+    clear.textContent = "Clear";
+    clear.addEventListener("click", function(){ state.actions[action.out] = []; commit(); });
+    actions.appendChild(clear);
+    row.appendChild(actions);
+
+    return row;
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+
+  // ---------------- editing ----------------
+
+  function startListening(out){
+    state.listening = out;
+    render();
+    document.addEventListener("keydown", onCaptureKey, true);
+    document.addEventListener("mousedown", onCaptureMouse, true);
+    var row = editor.querySelector('[data-out="' + out + '"]');
+    if (row) row.scrollIntoView({ block:"nearest" });
+  }
+
+  function stopListening(){
+    state.listening = null;
+    document.removeEventListener("keydown", onCaptureKey, true);
+    document.removeEventListener("mousedown", onCaptureMouse, true);
+  }
+
+  function onCaptureKey(e){
+    if (state.listening === null) return;
+    if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); stopListening(); render(); return; }
+    var name = fromEvent(e);
+    if (!name) return; // a bare modifier: keep waiting
+    e.preventDefault(); e.stopPropagation();
+    assign(name);
+  }
+
+  function onCaptureMouse(e){
+    if (state.listening === null) return;
+    // ignore the click that opened the listener
+    var t = e.target;
+    if (t && (t.closest && t.closest(".add"))) return;
+    var name = fromEvent(e);
+    if (!name) return;
+    e.preventDefault(); e.stopPropagation();
+    assign(name);
+  }
+
+  function assign(name){
+    var out = state.listening;
+    if (out === null) return;
+    var list = state.actions[out] || [];
+    if (list.indexOf(name) === -1) list.push(name);
+    state.actions[out] = list;
+    stopListening();
+    commit();
+    toast(name + " added to " + labelFor(out));
+  }
+
+  function removeKey(out, index){
+    var list = state.actions[out] || [];
+    list.splice(index, 1);
+    state.actions[out] = list;
+    commit();
+  }
+
+  function labelFor(out){
+    var found = out;
+    SECTIONS.forEach(function(s){ s.actions.forEach(function(a){ if (a.out === out) found = a.name; }); });
+    return found;
+  }
+
+  function commit(){ save(); render(); }
+
+  // ---------------- conflicts ----------------
+
+  function renderConflicts(){
+    var host = document.getElementById("conflicts");
+    host.textContent = "";
+    var owners = {};
+    Object.keys(state.actions).forEach(function(out){
+      (state.actions[out] || []).forEach(function(key){
+        (owners[key] = owners[key] || []).push(out);
+      });
+    });
+    var clash = [];
+    Object.keys(owners).forEach(function(key){
+      if (owners[key].length > 1) clash.push({ key:key, outs:owners[key] });
+    });
+    if (!clash.length) return;
+
+    var box = document.createElement("div");
+    box.className = "warn";
+    var strong = document.createElement("strong");
+    strong.textContent = clash.length === 1 ? "One key is bound twice." : clash.length + " keys are bound twice.";
+    box.appendChild(strong);
+    box.appendChild(document.createTextNode(" Both actions fire at once, which is usually not what you want. Remove the key from one of them."));
+    var ul = document.createElement("ul");
+    clash.forEach(function(c){
+      var li = document.createElement("li");
+      li.textContent = c.key + " -> " + c.outs.map(labelFor).join(", ");
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    host.appendChild(box);
+  }
+
+  // ---------------- output ----------------
+
+  function buildIni(){
+    var L = [];
+    L.push("# Mouse and keyboard as a pad, in the GTA V style (read when keyboard = on in options.ini). One line each:");
+    L.push("#   Output = Key, Key      (a letter, a digit, Mouse1..Mouse5, WheelUp, WheelDown, Space, Shift, Ctrl, Alt,");
+    L.push("#                           Tab, Enter, Esc, Backspace, Left/Right/Up/Down, or 0x hex)");
+    L.push("# Outputs: A B X Y LB RB LS RS Menu View DpadUp DpadDown DpadLeft DpadRight LT RT");
+    L.push("#          MoveLeft MoveRight MoveDown MoveUp LookLeft LookRight LookDown LookUp, and Sprint");
+    L.push("# Generated by Zarp GTA6 Keybinds. A line with a mistake is skipped; the rest still work.");
+    L.push("");
+    SECTIONS.forEach(function(section){
+      L.push("# " + section.title);
+      section.actions.forEach(function(action){
+        var keys = state.actions[action.out] || [];
+        L.push(action.out + " = " + keys.join(", "));
+      });
+      L.push("");
+    });
+    L.push("# Settings");
+    L.push("SprintMode = " + state.settings.SprintMode);
+    L.push("Sensitivity = " + state.settings.Sensitivity);
+    L.push("NativeAim = " + state.settings.NativeAim);
+    L.push("InvertY = " + state.settings.InvertY);
+    L.push("MenuMouse = " + state.settings.MenuMouse);
+    return L.join("\n") + "\n";
+  }
+
+  function renderOutput(){
+    document.getElementById("out").value = buildIni();
+  }
+
+  // ---------------- settings controls ----------------
+
+  var SETTING_IDS = ["sprintMode","sensitivity","nativeAim","invertY","menuMouse"];
+  var SETTING_NAMES = { sprintMode:"SprintMode", sensitivity:"Sensitivity", nativeAim:"NativeAim", invertY:"InvertY", menuMouse:"MenuMouse" };
+
+  function syncControls(){
+    SETTING_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var v = state.settings[SETTING_NAMES[id]];
+      if (el.tagName === "INPUT"){
+        if (el.value !== v) el.value = v;
+        return;
+      }
+      if (el.value !== v){
+        // Add the value first if a stored value is outside the offered list, so it is not lost.
+        var has = Array.prototype.some.call(el.options, function(o){ return o.value === v; });
+        if (!has && v !== undefined){
+          var o = document.createElement("option");
+          o.value = v; o.textContent = v;
+          el.appendChild(o);
+        }
+        el.value = v;
+      }
+    });
+    document.getElementById("preset").value = isDefault() ? "gta5" : "custom";
+    document.getElementById("out").value = buildIni();
+  }
+
+  function isDefault(){
+    var def = defaultActions();
+    for (var k in def){
+      var a = state.actions[k] || [], b = def[k];
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    }
+    for (var s in SETTINGS_DEFAULT) if (state.settings[s] !== SETTINGS_DEFAULT[s]) return false;
+    return true;
+  }
+
+  SETTING_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    var apply = function(e){
+      var v = e.target.value;
+      if (id === "sensitivity"){
+        var n = parseFloat(v);
+        // The engine rejects a sensitivity that is not finite and above zero, so refuse it here
+        // rather than emit a line the engine would drop.
+        if (!isFinite(n) || n <= 0) return;
+        v = String(n);
+      }
+      state.settings[SETTING_NAMES[id]] = v;
+      commit();
+    };
+    el.addEventListener("change", apply);
+    if (id === "sensitivity") el.addEventListener("input", apply);
+  });
+
+  // ---------------- toolbar ----------------
+
+  document.getElementById("reset").addEventListener("click", function(){
+    state.actions = defaultActions();
+    state.settings = Object.assign({}, SETTINGS_DEFAULT);
+    commit();
+    toast("Reset to the GTA V default");
+  });
+
+  document.getElementById("preset").addEventListener("change", function(e){
+    if (e.target.value === "gta5"){
+      state.actions = defaultActions();
+      state.settings = Object.assign({}, SETTINGS_DEFAULT);
+      commit();
+      toast("GTA V default applied");
+    }
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var text = buildIni();
+    copyText(text).then(function(){ toast("bindings.ini copied"); })
+      .catch(function(){ selectOutput(); toast("Select the text and copy it"); });
+  });
+
+  document.getElementById("download").addEventListener("click", function(){
+    try {
+      var blob = new Blob([buildIni()], { type:"text/plain" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "bindings.ini";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      toast("bindings.ini downloaded");
+    } catch (err){ selectOutput(); toast("Could not download, copy the text instead"); }
+  });
+
+  document.getElementById("import").addEventListener("click", function(){
+    var text = prompt("Paste the contents of a bindings.ini file");
+    if (text === null) return;
+    importIni(text);
+  });
+
+  function importIni(text){
+    var known = {};
+    SECTIONS.forEach(function(s){ s.actions.forEach(function(a){ known[a.out] = true; }); });
+    var applied = 0;
+    String(text).split(/\r?\n/).forEach(function(line){
+      var l = line.trim();
+      if (!l || l.charAt(0) === "#" || l.charAt(0) === ";") return;
+      var eq = l.indexOf("=");
+      if (eq < 0) return;
+      var key = l.slice(0, eq).trim();
+      var val = l.slice(eq + 1).trim();
+      if (key === "SprintMode" || key === "Sensitivity" || key === "NativeAim" || key === "InvertY" || key === "MenuMouse"){
+        if (key === "Sensitivity"){
+          var n = parseFloat(val);
+          if (!isFinite(n) || n <= 0) return;   // the engine would drop this line
+          val = String(n);
+        }
+        state.settings[key] = val;
+        applied++;
+        return;
+      }
+      if (known[key]){
+        state.actions[key] = val.split(",").map(normalise).filter(Boolean);
+        applied++;
+      }
+    });
+    if (applied === 0){ toast("No binding lines found"); return; }
+    commit();
+    toast(applied + " lines imported");
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        ta.remove();
+        ok ? res() : rej(new Error("copy refused"));
+      } catch (err){ rej(err); }
+    });
+  }
+
+  function selectOutput(){
+    var out = document.getElementById("out");
+    out.focus(); out.select();
+  }
+
+  // ---------------- toast ----------------
+
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  // ---------------- boot ----------------
+
+  state.actions = defaultActions();
+  load();
+  render();
+
+  // Re-render the generated text if the user edits the textarea is not supported: it is the
+  // output, not an input. Import is the way back in.
+})();
+</script>
+</body>
+</html>
